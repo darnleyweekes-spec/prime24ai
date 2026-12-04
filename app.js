@@ -13,12 +13,56 @@ nav?.addEventListener('click', event => {
 });
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+// Activate only after the form destination and booking calendar are verified.
+const inquiryEndpoint = '';
+const bookingUrl = '';
+
 const form = document.querySelector('#inquiry-form');
 const status = document.querySelector('#form-status');
-if (form) form.querySelector('.compose-options').hidden = false;
+const note = form?.querySelector('.contact-form-note');
+const primaryButton = form?.querySelector('button[type="submit"]');
+if (form) {
+  form.querySelector('.compose-options').hidden = false;
+  if (inquiryEndpoint) {
+    primaryButton.value = 'direct';
+    primaryButton.textContent = 'Send inquiry';
+    note.textContent = 'Darnley will review your inquiry and reply by email. Do not include passwords, account numbers, or client records.';
+  }
+  if (bookingUrl) {
+    const booking = form.querySelector('.booking-link');
+    booking.href = bookingUrl;
+    booking.hidden = false;
+  }
+}
+
+let submitting = false;
 form?.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
+  if (submitting || !form.reportValidity()) return;
+  if (event.submitter?.value === 'direct') {
+    submitting = true;
+    primaryButton.disabled = true;
+    status.textContent = 'Sending your inquiry…';
+    try {
+      const response = await fetch(inquiryEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error('Inquiry receipt unconfirmed');
+      form.reset();
+      status.textContent = 'Inquiry received. Darnley will reply to the email address you provided.';
+      window.Prime24Analytics?.send('inquiry_received', { form_id: form.id });
+    } catch {
+      status.textContent = 'We could not confirm delivery. Your entries are still here. Retry or use an email option below.';
+    } finally {
+      primaryButton.disabled = false;
+      submitting = false;
+    }
+    return;
+  }
   const data = Object.fromEntries(new FormData(form));
   const recipient = 'darnley.weekes@gmail.com';
   const subject = `Prime24AI workflow inquiry — ${data.name}`;
