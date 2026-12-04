@@ -1,0 +1,27 @@
+.demo-intro { padding: clamp(3rem, 8vw, 6rem) 0; }
+.demo-intro h1 { max-width: 850px; font-size: clamp(2.5rem, 6vw, 5rem); }
+.demo-intro .hero-lede { margin-bottom: 0; }
+.demo-workspace { padding: 2.5rem 0 4rem; }
+.demo-toolbar:not([hidden]) { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin-bottom: 1.5rem; }
+.demo-toolbar label, .demo-panel label { display: block; font-weight: 700; }
+.demo-toolbar select, .demo-panel textarea {
+  display: block;
+  max-width: 100%;
+  border: 1px solid #7b8b85;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  padding: .65rem;
+  margin-top: .35rem;
+}
+.demo-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.demo-panel { padding: 1.25rem; border: 1px solid var(--line); border-radius: 13px; background: white; overflow-wrap: anywhere; }
+.demo-panel h2, .activity-title { font-size: 1.4rem; }
+.demo-panel dt { font-weight: 700; }
+.demo-panel dd { margin: 0 0 .75rem; }
+.demo-panel textarea { width: 100%; resize: vertical; margin-bottom: .75rem; }
+.demo-workspace [hidden] { display: none; }
+#demo-status { margin: 1rem 0; font-weight: 700; }
+#activity { padding-left: 1.5rem; margin-bottom: 1.75rem; }
+@media (max-width: 800px) { .demo-columns { grid-template-columns: 1fr; } }
