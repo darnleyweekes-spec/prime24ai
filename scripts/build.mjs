@@ -4,7 +4,7 @@ import { cp, mkdir, rm } from 'node:fs/promises';
 const entries = [
   '.nojekyll', 'CNAME', 'index.html', 'styles.css', 'app.js', 'alpha.js',
   'analytics.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'assets',
-  'contact', 'faq', 'follow-up', 'how-it-works', 'pilot', 'proposals',
+  'contact', 'integration-demo', 'faq', 'follow-up', 'how-it-works', 'pilot', 'proposals',
   'vendor-packet-rescue',
 ];
 
