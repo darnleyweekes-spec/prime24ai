@@ -8,3 +8,9 @@
 .contact .form-title { font-size: 1.5rem; margin-bottom: 6px; }
 .compose-options:not([hidden]) { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
 .compose-options button { background: transparent; color: #263c49; border: 0; padding: 8px 0; text-decoration: underline; cursor: pointer; font: inherit; }
+
+.offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.booking-link:not([hidden]) { display: inline-block; text-decoration: underline; margin-top: 12px; }
+@media (max-width: 700px) {
+  .offer-grid { grid-template-columns: 1fr; }
+}

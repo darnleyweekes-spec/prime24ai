@@ -118,6 +118,7 @@
     if (formId === "intake") send("intake_completed", { form_id: formId });
     else if (formId === "inquiry-form") {
       const method = event.submitter?.value || "mailto";
+      if (method === "direct") return;
       send(method === "copy" ? "form_copy_requested" : "form_email_compose", { form_id: formId, method });
     }
     else send("form_submit", { form_id: formId });
