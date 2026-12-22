@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check an AI follow-up | Prime24AI Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:4vw;background:#f5f5ed;color:#142f2b;font:17px/1.55 system-ui}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}header{border-bottom:1px solid #bfcac2;padding-bottom:18px}small,label{font:bold 13px monospace;letter-spacing:1px}h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.05em;margin:30px 0 16px}p{max-width:66ch}main{display:grid;grid-template-columns:2fr 3fr;gap:16px;margin:28px 0}aside,section{padding:clamp(18px,3vw,32px);border-radius:18px;background:white}aside,button{background:#123d36;color:white}aside small{color:#bcf68b}hr{border:0;border-top:1px solid #ffffff45;margin:24px 0}button,textarea{font:inherit;padding:12px;border-radius:9px;border:1px solid #abbab2}button{cursor:pointer;font-weight:600}button:hover{outline:2px solid #45956d}textarea{width:100%;margin:12px 0;min-height:156px}article{padding:14px;background:#edf4de;border-radius:10px;margin:14px 0}h2{line-height:1.2}#feedback{font-weight:600}footer button{background:transparent;color:inherit} @media(max-width:680px){main{grid-template-columns:1fr}}
+</style>
+<header><b>Prime24AI / Academy</b><small>AI AT WORK · LAB 01</small></header>
+<h1>Would you send this?</h1>
+<p>An AI assistant drafted a reply to a customer. Check each claim against the job record. Then build a prompt you can reuse.</p>
+<main><aside><small>FICTIONAL JOB RECORD</small><h2>Q-104 · HVAC repair</h2>Customer — Maya Chen<br>Scope — Replace fan motor<br>Estimate — $2,400<br>Status — Awaiting decision<hr>
+“Please email me the estimate. I’ll review it with my team.”<hr>
+<small>FIELD NOTE</small><p>I start with one question. Where did the AI get that detail? If I can’t point to the source, I take it out.</p></aside>
+<section><small id="step"></small><div id="task"></div><p role="status" id="feedback"></p></section></main>
+<footer><small>OFFLINE SIMULATION · NO EMAIL IS SENT</small><button onclick="render(0)">Restart lab</button></footer>
+<script>
+const get=id=>document.getElementById(id),task=get('task'),feedback=get('feedback')
+const cases=[
+['Hi Maya, thanks for approving the $2,400 repair. We’ll be there Friday.','Which claims lack support?',['The amount and the date','Approval and the visit date','Only the approval'],1,['The estimate confirms $2,400. Check the status.','Correct. The decision is pending and no visit is booked.','Where does the record confirm Friday?']],
+['Write a follow-up that closes the deal.','Choose a better instruction.',['Include a deadline to encourage a reply.','Assume the customer wants the repair.','Use only the record. State the estimate and ask one question.'],2,['The record has no deadline.','Review does not mean approval.','Correct. A clear source and a narrow task limit unsupported claims.']],
+['Hi Maya, the fan motor replacement estimate is $2,400. Would you like me to clarify any part of it?','What should happen next?',['Queue for staff review','Mark the job approved','Send without review'],0,['Correct. Staff should verify the amount, recipient and wording.','Only the customer can approve the work.','A draft still needs a human check.']]]
+const promptText='Draft a short follow-up email using only the job record below. Include the customer’s first name, scope and estimate. Ask one neutral question. Never assume approval, dates or discounts. List missing information separately for staff. Do not send.\n\nJob record: [Insert a fictional or redacted record]'
+function render(i){
+feedback.textContent='';task.replaceChildren();get('step').textContent=i===3?'COMPLETE · 3 / 3':'STEP 0'+(i+1)+' / 03'
+if(i===3){task.innerHTML='<h2>Try a second job</h2><p>Use this prompt in your AI tool with a fictional $850 filter replacement estimate. Leave the customer name blank. Check whether the model flags the missing name or invents one.</p><label for="prompt">REUSABLE PROMPT</label><textarea id="prompt"></textarea><button id="save">Save prompt (.txt)</button>';get('prompt').value=promptText;get('save').onclick=()=>{let a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(get('prompt').value);a.download='follow-up.txt';a.click()};return}
+let [draft,q,answers,key,hints]=cases[i]
+task.innerHTML='<article>'+draft+'</article><h2>'+q+'</h2>'
+answers.forEach((answer,j)=>{let b=document.createElement('button');b.style='display:block;text-align:left;width:100%;margin:9px 0';b.textContent=answer;b.onclick=()=>{feedback.textContent=hints[j];if(j===key){task.querySelectorAll('button').forEach(x=>x.remove());let next=document.createElement('button');next.textContent=i===2?'Get the prompt':'Continue';feedback.append(document.createElement('br'),next);next.onclick=()=>render(i+1);next.focus()}};task.append(b)})}
+render(0)
+</script></html>
