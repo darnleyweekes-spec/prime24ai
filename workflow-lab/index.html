@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darnley Weekes | Workflow tests</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:28px 5%;background:#f6f5ef;color:#122f32;font:17px/1.5 system-ui}header,footer,nav{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}header{border-bottom:1px solid #bbc9c5;padding-bottom:20px}a{color:#00625d}h1{font-size:clamp(34px,6vw,60px);line-height:1.06;letter-spacing:-.045em;margin:42px 0 14px}p{max-width:66ch}nav{justify-content:flex-start;margin-top:34px;gap:6px}button,select,input{font:inherit;border:1px solid #94aaa7;padding:10px 14px;background:white;border-radius:7px;color:inherit;max-width:100%}button{cursor:pointer}button:hover{border-color:#057069}button[aria-pressed=true],form button{background:#124b48;color:white}section{background:white;padding:clamp(16px,4vw,34px);margin:14px 0 28px;border-radius:13px;border:1px solid #ccd7d3}h2{margin:0}label{display:block;margin:12px 0}input,select{display:block;width:100%}output{display:block;background:#e3f4ea;padding:16px;margin-top:20px;border-left:4px solid #147865;white-space:pre-line}small,footer{font-size:14px}summary{cursor:pointer;margin-top:18px}li{margin-bottom:8px}footer{margin:35px 0}
+</style>
+<header><strong>Darnley Weekes</strong><a href="https://github.com/darnleyweekes-spec/prime24ai/tree/main/workflow-lab">Source &amp; tests ↗</a></header>
+<main><h1>Would you approve this?</h1>
+<p>Try three checks I use when designing a workflow. Change a value, run the check and see what needs a person’s attention.</p>
+<small>Fictional data · Local browser rules · No AI calls or customer messages</small>
+<nav aria-label="Examples"><button>01 / Intake</button><button>02 / Document check</button><button>03 / Cited answers</button></nav>
+<section><h2 id="title"></h2><p id="hint"></p><form><div id="fields"></div><button>Run check</button></form><output aria-live="polite"></output>
+<details><summary>Inspect reference data</summary><ol id="refs"></ol></details></section>
+<button id="test">Run all tests</button><div id="report" aria-live="polite"></div></main>
+<footer><a href="/">Prime24AI</a><a href="https://agents.prime24ai.com/">Prime24AI Agent</a><a href="https://www.linkedin.com/in/darnley-weekes-60023b285/">LinkedIn</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+const policies=['Staff must approve every outgoing quote.','Estimates expire after 30 days.','A supervisor reviews changes over $500.'];
+function intake(id,owner){
+ if(!id.trim())return 'Hold: missing request ID.';
+ if(id.trim().toUpperCase()==='REQ-42')return 'Duplicate: REQ-42 already exists. Review the existing record.';
+ return owner.trim()?'Ready for review. Assigned to '+owner.trim()+'.':'Hold: assign an owner.';
+}
+function check(hours,rate,total){
+ const cents=x=>Math.round(Number(x)*100);
+ if(!/^[1-9]\d{0,3}$/.test(hours)||![rate,total].every(x=>/^\d{1,9}(\.\d{1,2})?$/.test(x)))return 'Hold: enter 1–9999 whole hours and nonnegative amounts with up to two decimal places.';
+ const cost=hours*cents(rate),diff=cents(total)-cost;
+ return (diff?'Mismatch':'Match')+' · Expected $'+(cost/100).toFixed(2)+' · Submitted minus expected $'+(diff/100).toFixed(2)+(Math.max(cost,cents(total))>50000?'\nSupervisor review required [3].':'');
+}
+function answer(q){
+ const i=['Who approves quotes?','When do estimates expire?','Which changes need supervisor review?'].indexOf(q.trim());
+ return i<0?'No matching entry. Ask staff to review.':policies[i]+' ['+(i+1)+']';
+}
+const examples=[
+ ['Catch a duplicate','REQ-42 exists. Try REQ-43, then clear the owner.',[['Request ID','REQ-42'],['Owner','Morgan']],intake],
+ ['Check a change order','Compare labor charges before approval. Try correcting the submitted total.',[['Hours','8'],['Hourly rate ($)','75'],['Submitted total ($)','650']],check],
+ ['Find a policy answer','This exact-match lookup only answers listed policy questions. Try the warranty question.',[['Question',['Who approves quotes?','When do estimates expire?','Which changes need supervisor review?','What is the warranty?']]],answer]];
+let current;
+function run(){ $('output').textContent=current(...Array.from(document.querySelectorAll('#fields input,#fields select'),x=>x.value)); }
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ const [title,hint,fields,fn]=examples[i];current=fn;
+ $('#title').textContent=title;$('#hint').textContent=hint;
+ $('#fields').innerHTML=fields.map(([label,v])=>'<label>'+label+(Array.isArray(v)?'<select>'+v.map(x=>'<option>'+x+'</option>').join('')+'</select>':'<input value="'+v+'">')+'</label>').join('');
+ $('#refs').innerHTML=(i?policies:['REQ-42 · Existing service inquiry']).map(x=>'<li>'+x+'</li>').join('');
+ run();
+});
+$('form').onsubmit=e=>{e.preventDefault();run()};$('#fields').oninput=()=>{$('output').textContent='Run the check to update the result.'};tabs[0].click();
+const tests=[
+ [intake,[' req-42 ','A'],'Duplicate'],[intake,[' ','A'],'Hold: missing'],[intake,['43',' '],'Hold: assign'],[intake,['43','A'],'Ready'],
+ [check,['8','75','650'],'Mismatch · Expected $600.00 · Submitted minus expected $50.00\nSupervisor review required [3].'],
+ [check,['5','100','500'],'Match · Expected $500.00 · Submitted minus expected $0.00'],
+ [check,['3','0.10','0.30'],'Match'],[check,['1','-1','2'],'Hold'],[check,['1','2.001','2'],'Hold'],
+ [answer,['When do estimates expire?'],'Estimates expire after 30 days. [2]'],[answer,['What is the warranty?'],'No matching entry']];
+$('#test').onclick=()=>{
+ let n=0;const list=document.createElement('ol');
+ for(const [fn,args,expected] of tests){
+ const actual=fn(...args),ok=expected.length>30?actual===expected:actual.startsWith(expected);n+=Number(ok);
+ const row=document.createElement('li');row.textContent=(ok?'Pass':'Fail')+' · '+fn.name+'('+args.join(', ')+') → '+actual;list.append(row)}
+ $('#report').replaceChildren(n+' of '+tests.length+' checks passed on fictional inputs.',list)
+};
+</script></html>
