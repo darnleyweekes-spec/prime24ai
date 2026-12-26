@@ -52,7 +52,47 @@
       <div class="steps"><article><span class="step-number">01 / CAPTURE</span><div class="step-icon">↘</div><h3>Get the full picture</h3><p>Keep the request and job details together. Show staff what is missing and whether the same request arrived twice.</p></article><article><span class="step-number">02 / PREPARE</span><div class="step-icon">✦</div><h3>Prepare the next move</h3><p>Prepare a reply from your approved business information. Send questions that need judgment to the right person.</p></article><article><span class="step-number">03 / APPROVE</span><div class="step-icon">✓</div><h3>Keep people in control</h3><p>A staff member reviews customer messages, quotes, scheduling, and exceptions.</p></article><article><span class="step-number">04 / TRACK</span><div class="step-icon">↗</div><h3>Know what happened</h3><p>See who owns the request, what happened, and what still needs a reply.</p></article></div>
     </div></section>
     <section class="outcome section"><div class="wrap outcome-grid"><div><p class="eyebrow">SETUP HAS A NAMED OWNER</p><h2>Less chasing.<br><em>More clarity.</em></h2><p>I’m Darnley Weekes. I map how your team handles requests, build one workflow around your tools, and test it with you. Before launch, we agree who checks failures and what ongoing support costs.</p><a class="text-link light" href="/pilot/">Explore the pilot <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div><div class="compare"><div class="compare-row old"><span>BEFORE</span><p>Requests wait in an inbox. Details are incomplete. Follow-up lives in someone’s memory.</p></div><div class="compare-row new"><span>WITH PRIME24AI</span><p>Each request has a record, an approval point, a named owner, and a visible next action.</p></div><small>Illustrative workflow. Results depend on your process, tools, volume, and team use.</small></div></div></section>
-    <section class="pilot section" id="pilot"><div class="wrap pilot-grid"><div><p class="eyebrow dark">A PRACTICAL FIRST STEP</p><h2>One workflow.<br><em>A clear next step.</em></h2><p>Start with the request channel that creates the most repeat work. We agree on the scope and acceptance checks before the build starts.</p><ul class="check-list"><li>One website form, shared inbox, or other agreed channel</li><li>Intake checks, routing rules, and a prepared response</li><li>Staff approval, exception handling, and failure testing</li><li>Operating notes, team handoff, and a 30-day review</li></ul></div><aside class="price-card"><div class="price-top"><span>FIXED-SCOPE PILOT</span><strong>$1,500</strong><p>One new inquiry workflow</p></div><div class="price-body"><p><strong>Before payment, you receive a written scope</strong> naming the tools, approval owner, delivery date, acceptance tests, staff approval work, software costs, correction terms, and optional support costs. The $500 deposit is due only after written scope approval; the remaining $1,000 is due after delivery and verification.</p><p>Additional channels, integrations, and ongoing support are scoped separately.</p><a class="button primary full" href="/contact/">Discuss the new inquiry pilot <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><small>No obligation to proceed after the fit discussion.</small></div></aside></div></section>
+    <section class="pilot section" id="pilot"><div class="wrap pilot-grid"><div><p class="eyebrow dark">A PRACTICAL FIRST STEP</p><h2>One workflow.<br><em>A clear next step.</em></h2><p>Start with the request channel that creates the most repeat work. We agree on the scope and acceptance checks before the build starts.</p><ul class="check-list"><li>One website form, shared inbox, or other agreed channel</li><li>Intake checks, routing rules, and a prepared response</li><li>Staff approval, exception handling, and failure testing</li><li>Operating notes, team handoff, and a 30-day review</li></ul>
+        <details style="margin-top:24px">
+          <summary style="cursor:pointer;font-weight:700">What can we test before final payment?</summary>
+          <p>Choose checks like these when we write the scope. Use fictional requests.</p>
+          <ul class="check-list">
+            <li>Leave out a job location. The draft should ask for it.</li>
+            <li>Withhold approval. No message should reach the customer.</li>
+            <li>Simulate a failed handoff. The assigned staff member should see what needs attention.</li>
+          </ul>
+        </details>
+        <details id="pilot-cost" style="margin-top:24px;background:white;color:#152330;padding:20px;border:1px solid #dce1d9;border-radius:16px">
+          <summary style="cursor:pointer;font-weight:700">How many extra jobs would cover $1,500?</summary>
+          <p>Use profit per job after direct costs. Count only jobs you would otherwise have missed.</p>
+          <label>Profit per job ($)
+            <input id="job-profit" type="number" min="0.01" max="100000000" step="0.01" placeholder="Example: 500" style="display:block;width:100%;padding:10px;font-size:16px;margin:8px 0 16px">
+          </label>
+          <label>Extra costs over the same period ($)
+            <input id="extra-cost" type="number" min="0" max="100000000" step="0.01" value="0" style="display:block;width:100%;padding:10px;font-size:16px;margin:8px 0 16px">
+          </label>
+          <output for="job-profit extra-cost" style="font-weight:bold">Example: 3 extra jobs at $500 each cover the pilot alone.</output>
+          <p>Include software and staff review time in extra costs. This estimate does not predict sales.</p>
+        </details>
+        <script>
+          (() => {
+            const panel = document.getElementById('pilot-cost');
+            const [profit, costs] = panel.querySelectorAll('input');
+            panel.addEventListener('toggle', () => {
+              if (panel.open) window.Prime24Analytics?.send('pilot_cost_open', {});
+            });
+            panel.addEventListener('input', () => {
+              const result = panel.querySelector('output');
+              if ([profit, costs].some(field => !field.value || !field.validity.valid)) {
+                result.textContent = 'Enter positive profit and costs of zero or more. Use up to two decimal places.';
+                return;
+              }
+              const jobs = Math.ceil((150000 + Math.round(costs.valueAsNumber * 100)) / Math.round(profit.valueAsNumber * 100));
+              result.textContent = jobs.toLocaleString('en-US') + (jobs === 1 ? ' extra job' : ' extra jobs') + ' needed to cover the pilot and extra costs.';
+            });
+          })();
+        </script>
+      </div><aside class="price-card"><div class="price-top"><span>FIXED-SCOPE PILOT</span><strong>$1,500</strong><p>One new inquiry workflow</p></div><div class="price-body"><p><strong>Before payment, you receive a written scope</strong> naming the tools, approval owner, delivery date, acceptance tests, staff approval work, software costs, correction terms, and optional support costs. The $500 deposit is due only after written scope approval; the remaining $1,000 is due after delivery and verification.</p><p>Additional channels, integrations, and ongoing support are scoped separately.</p><a class="button primary full" href="/contact/">Discuss the new inquiry pilot <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg></a><small>No obligation to proceed after the fit discussion.</small></div></aside></div></section>
     <section class="resources section" aria-labelledby="offers-heading">
       <div class="wrap">
         <div class="section-head compact"><h2 id="offers-heading">Which follow-up do you need?</h2></div>
