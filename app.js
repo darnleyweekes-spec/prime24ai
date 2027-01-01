@@ -83,3 +83,9 @@ form?.addEventListener('submit', async event => {
     ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     : `mailto:${recipient}?${query}`;
 });
+
+if (form && location.pathname === '/contact/' && location.hash === '#assessment') {
+  const message = form.elements.namedItem('message');
+  if (!message.value) message.value = 'I’d like a free workflow review and a demo. Please email me to arrange a time.\n\nMy follow-up challenge is ';
+  message.scrollIntoView({block:'center'});
+}
