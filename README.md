@@ -11,3 +11,7 @@ The homepage and contact page share the contact behavior in `app.js`. The contac
 - Before activation, submit a test request through both pages and verify receipt at the destination, the on-page confirmation, and the booking link. Failed requests should leave the original entries available and show the email fallback.
 
 Run `npm run build` to check the static build.
+
+## Product reviews
+
+See [founder standards](AGENTS.md), [Prime24 Mondays and private reporting](docs/product.md) and [Builds and Evaluation](builds/index.html).

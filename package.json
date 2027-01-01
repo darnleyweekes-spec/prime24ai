@@ -2,6 +2,8 @@
   "name": "prime24ai-site",
   "private": true,
   "scripts": {
+    "test": "node --test",
+    "review": "node scripts/review.mjs",
     "dev": "vite",
     "build": "node scripts/build.mjs"
   },

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg"><title>Builds and Evaluation | Prime24AI</title>
+<style>
+body{max-width:48rem;margin:auto;padding:3rem 6%;background:#f6f5ef;color:#122f32;font:17px/1.55 system-ui}
+a{color:#00625d}h1{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.05em;line-height:1.1}
+article{background:white;border:1px solid #ccd7d3;border-radius:1rem;padding:5%}
+input{box-sizing:border-box;width:100%;padding:.8rem;font:inherit;border:1px solid #678582;border-radius:.5rem}
+dt{font-weight:700}dd{margin:0 0 1rem}summary{cursor:pointer}h2{margin-top:0}
+</style>
+<a href="/">← Prime24AI</a>
+<main><h1>Builds and Evaluation</h1>
+<p>Try a workflow, inspect its rules and see where a person still needs to step in.</p>
+<label>Search projects and test notes<input type="search" placeholder="Try intake or rounding"></label>
+<p role="status"></p>
+<article id="workflow-lab">
+<h2><a href="#workflow-lab">Workflow Lab</a></h2>
+<p>For operations leads deciding when to hand an inquiry, invoice or policy question to staff.</p>
+<p><a href="/workflow-lab/">Open the interactive demo →</a></p>
+<dl>
+<dt>Problem</dt><dd>A correct total can still need approval. How can a reviewer tell the difference?</dd>
+<dt>Try it</dt><dd>Choose Document check. Change $650 to $600 for eight hours at $75. The mismatch clears. Supervisor review stays because the total exceeds $500.</dd>
+<dt>Design and architecture</dt><dd>Intake, document checks and cited answers use three JavaScript functions to check HTML form values against fictional records in browser memory. The page shows the decision and supporting references. No server or account is required.</dd>
+<dt>Failure and improvement</dt><dd>Checking arithmetic alone would let a matched $600 submission through. A separate rule checks both amounts against the approval limit. Earlier prototype failures were not recorded.</dd>
+<dt>Verification</dt><dd>11 of 11 built-in examples passed on fictional inputs. Use Run all tests to reproduce. Customer outcomes have not been measured.</dd>
+<dt>Limits</dt><dd>Exact matches only. No live records, enforced approvals or AI calls.</dd>
+<dt>Version history</dt><dd>24 December 2026 · Source snapshot 195d533 on main. Public go-live date unconfirmed.</dd>
+</dl>
+<a href="/workflow-lab/README.md" download="workflow-assessment.md">Download the assessment guide</a>
+</article>
+<p>Testing is voluntary. <a href="mailto:darnley.weekes@gmail.com?subject=Workflow%20Lab%20feedback">Suggest a change</a> with what you expected and what happened. Leave out private records. No purchase or endorsement required.</p></main>
+<script>
+const search = document.querySelector('input');
+function filter(){
+  let count = 0;
+  for(const item of document.querySelectorAll('article')){
+    item.hidden = !item.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+    if(!item.hidden) count++;
+  }
+  document.querySelector('[role=status]').textContent = count === 1 ? '1 project' : count + ' projects';
+}
+search.addEventListener('input', filter);
+filter();
+</script></html>
