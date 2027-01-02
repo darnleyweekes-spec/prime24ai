@@ -132,7 +132,7 @@ def run(base, path):
 
         fallback = desktop.new_page()
         fallback.on("pageerror", lambda exc: errors.append(str(exc)))
-        fallback.route("**/intake-config.js", lambda route: route.fulfill(
+        fallback.route("**/intake-config.js*", lambda route: route.fulfill(
             content_type="text/javascript", body="window.Prime24IntakeConfig={endpoint:'',mode:'disabled'};"))
         fallback.goto(base + "/contact/")
         form = fallback.locator("#inquiry-form")

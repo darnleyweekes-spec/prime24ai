@@ -22,3 +22,7 @@
 .compose-options button { min-height: 44px; font-size: .83rem; }
 .compose-options button[hidden] { display: none; }
 .contact .contact-form-note { font-size: .76rem; line-height: 1.5; color: #59666b; }
+
+/* Existing standalone options: clear actions without new pricing or product claims. */
+#ways-to-start .offer-action { display:block; margin-top:18px; color:#365522; font-size:.82rem; letter-spacing:0; text-decoration:underline; }
+#ways-to-start .offer-pilot-link { color:#365522; font-weight:800; text-decoration:underline; }
