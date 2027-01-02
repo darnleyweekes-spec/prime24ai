@@ -1,2 +1,12 @@
 node_modules/
 dist/
+
+# Intake data must never enter Pages source or build artifacts.
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+.env
+.wrangler/
+.dev.vars
+.dev.vars.*

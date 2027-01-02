@@ -1,0 +1,24 @@
+# REVIEW TEMPLATE ONLY. Do not deploy this file as-is.
+# Replace D1 placeholders with the verified dedicated database, then attach
+# an explicitly approved Cloudflare route/custom domain. No endpoint is assumed.
+name = "prime24ai-intake-candidate"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = []
+
+[vars]
+INTAKE_MODE = "production"
+ALLOWED_ORIGIN = "https://prime24ai.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_WITH_CONFIRMED_DATABASE_NAME"
+database_id = "REPLACE_WITH_CONFIRMED_D1_UUID"
+
+[observability]
+enabled = false
+
+# RATE_KEY_SECRET is configured using the approved secret-management interface,
+# never as a plaintext var or in a repository file.
